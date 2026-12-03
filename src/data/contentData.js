@@ -67,13 +67,23 @@ export const homeData = {
 
 export const projectsData = [
   {
+    id: "ipl-match-engine",
+    title: "IPL 20-Over Match Engine & Strategy Simulator",
+    description:
+      "I built a ball-by-ball IPL simulator to test whether letting a bowler bowl two overs in a row breaks T20 cricket. The data killed the 'momentum' myth—except in one nail-biting death-over finish—and narrowed Rajasthan Royals' 2027 auction bowling shortlist down to three names the data can actually stand behind.",
+    metric: "20,000 Chases / Plan",
+    image: "/projects/ipl-match-engine-cover.svg",
+    imageAlt: "IPL Match Engine — editorial cover showing uncertainty bands and a 20-over strip",
+    link: "/projects/ipl-match-engine",
+  },
+  {
     id: "fatigue-modeling",
     title: "Advanced Physiological Modeling",
     description:
       "Built a LightGBM regression model to predict sailor fatigue 30 minutes before it strikes. Using the analogy of Popeye reaching for spinach before Bluto lands a punch, the model establishes a 'soft margin' early-warning system. By tracking biometrics, it spots the precise physical dips where performance degrades, catching exhaustion before it actually sets in.",
     metric: "0.34 RMSE",
-    image:
-      "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1600&q=80",
+    image: "/projects/fatigue-modeling-cover.svg",
+    imageAlt: "Advanced Physiological Modeling — editorial cover showing a biometric trace with an early-warning marker before a fatigue dip",
   },
   {
     id: "fraud-diamond",
@@ -81,8 +91,8 @@ export const projectsData = [
     description:
       "Co-authored a socio-technical analysis breaking down three major Indian financial scams through the lens of the Fraud Diamond Model. The research focuses heavily on the intersection of systematic vulnerabilities, regulatory loopholes, and behavioral psychology. The paper was successfully published in the Springer Proceedings.",
     metric: "Springer Pub",
-    image:
-      "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1600&q=80",
+    image: "/projects/fraud-diamond-cover.svg",
+    imageAlt: "Published Academic Research — editorial cover showing the four corners of the Fraud Diamond Model",
   },
   {
     id: "sarima-market",
@@ -90,8 +100,8 @@ export const projectsData = [
     description:
       "Developed a time-series framework at Emcure Pharmaceuticals to project commercial performance across over 1,900 distinct product subgroups. The model bridges the gap between raw medical prescription patterns and corporate revenue forecasting.",
     metric: "1,900+ Sectors",
-    image:
-      "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80",
+    image: "/projects/sarima-market-cover.svg",
+    imageAlt: "SARIMA Market Forecasting — editorial cover showing a seasonal series extending into a widening forecast cone",
   },
   {
     id: "nri-mapping",
@@ -99,8 +109,8 @@ export const projectsData = [
     description:
       "Built an opportunity-estimation model during my time at ICICI Bank to track growth sectors within international banking. By scraping multi-source demographic data, the regression maps out potential customer density to back up corporate expansion with hard metrics.",
     metric: "R² = 0.87",
-    image:
-      "https://images.unsplash.com/photo-1508385082359-f38ae991e8f2?auto=format&fit=crop&w=1600&q=80",
+    image: "/projects/nri-mapping-cover.svg",
+    imageAlt: "NRI Predictive Mapping — editorial cover showing a scatter of points with a fitted regression line",
   },
   {
     id: "tap-sustainability",
@@ -108,8 +118,8 @@ export const projectsData = [
     description:
       "Ran a statistical sampling project analyzing campus washroom water usage data, exposing an unneeded 33% water waste rate to build a clear case for infrastructure conservation.",
     metric: "33% Waste Caught",
-    image:
-      "https://images.unsplash.com/photo-1555949963-ff9fe0c870eb?auto=format&fit=crop&w=1600&q=80",
+    image: "/projects/tap-sustainability-cover.svg",
+    imageAlt: "Tap into Sustainability — editorial cover showing a grid of water droplets with one in three marked as waste",
   },
   {
     id: "aviation-forecasting",
@@ -117,8 +127,8 @@ export const projectsData = [
     description:
       "Evaluated the volatile patterns of post-pandemic aviation recovery using ARIMA, SARIMA, and Prophet frameworks, earning a double-shortlist at the NMIMS Symposium.",
     metric: "Symposium Medal",
-    image:
-      "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&w=1600&q=80",
+    image: "/projects/aviation-forecasting-cover.svg",
+    imageAlt: "Aviation Time Series Analysis — editorial cover showing a dip-and-recovery series fanning into three forecast lines",
   },
   {
     id: "sql-architecture",
@@ -126,8 +136,8 @@ export const projectsData = [
     description:
       "Designed and deployed a customized relational SQL database for college administration, centralizing fragmented data pipelines and completely eliminating manual Excel sheets.",
     metric: "0 Spreadsheets",
-    image:
-      "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1600&q=80",
+    image: "/projects/sql-architecture-cover.svg",
+    imageAlt: "SQL Database Architecture — editorial cover showing linked relational tables",
   },
 ];
 

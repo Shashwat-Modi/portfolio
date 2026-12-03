@@ -89,7 +89,27 @@ export const dynamicSummaryContext = {
   `,
 
   projectsSummary: `
-  
+
+    Project: IPL 20-Over Match Engine & Strategy Simulator
+    - ID: ipl-match-engine
+    - Deep-dive page: /projects/ipl-match-engine (includes interactive RR 2027 Squad-Fit board)
+    - GitHub: https://github.com/Shashwat-Modi/ipl-bowler-gravity-sim
+    - Data: Cricsheet ball-by-ball IPL 2023-2026 (293 matches, 69,764 deliveries)
+    - Tooling: Python, LightGBM, monotone parametric bowler layer, empirical-Bayes shrinkage, vectorised Monte Carlo simulator, beam-search + dynamic-programming bowling-plan optimizer
+    - Method: every plan re-optimised, then scored on 20,000 simulated chases on a fresh seed; case venue Sawai Mansingh Stadium, Jaipur (Rajasthan Royals), defending 200
+    - Question: does allowing a bowler 12 consecutive balls (two straight overs) create dot-ball pressure / momentum?
+    - Finding (12-ball rule): full-match gain near zero (-0.15 win points bowling first, +0.23 defending 200; original free LightGBM model)
+    - Finding (momentum myth, hot_hand.py): after a wicket, next over -0.17 runs (95% CI -0.43 to +0.09); dot-ball pressure gives partner +0.020 wickets/over (CI -0.016 to +0.056); batter familiarity real: +0.87 runs/over after 1-5 balls vs same bowler; momentum card worth only +0.2 to +0.8 win points
+    - Exception ("Desperation Climax"): start of over 19, defending 20-24 with 3-6 wickets down, elite death bowler bowling both final overs = +6.2 to +6.9 win points vs best legal order; gain from hiding the weaker, league-average fifth bowler, not pressure; RR's own death pair at most +2.4
+    - Bug fix: initial unconstrained LightGBM kept Nandre Burger off the 20th over; audit found non-monotone overfitting in thin death-over data (12.0-economy bowler predicted to concede less than 10.0); rebuilt as structured_model.py (context LightGBM with no bowler inputs + monotone bowler layer); test log loss unchanged (1.6136 vs 1.6132); gain over captain's rotation re-measured +3.0 -> +1.98 +/- 0.35 win points
+    - RR 2027 Squad-Fit (pre-auction, 16 Dec 2026 auction in Goa; Rs 27.05 Cr purse, 6 open slots, 3 overseas): Baseline XI bowlers Archer, Shami, Burger, Jadeja, Bishnoi = 60.52% chase win rate
+    - Squad-Fit result: only three available bowlers combine positive value with meaningful signal: Matheesha Pathirana (+1.09 +/- 2.41 overseas swap for Archer; +1.35 +/- 2.23 in 3-overseas attack; 48% signal, 385 death balls), Avesh Khan (+0.73 +/- 2.06 for Bishnoi; 46% signal, 354 death balls), Trent Boult (+0.70 +/- 2.29 overseas swap; +1.24 +/- 1.97 in 3-overseas attack; 33% signal, 205 death balls)
+    - Every 95% band crosses zero: engine ranks candidates, cannot guarantee upgrades
+    - Internal benchmark: RR's own Sandeep Sharma in Bishnoi's slot = +0.65 +/- 0.19, nearly matching Avesh Khan at zero auction cost
+    - Specific over roles shown only when primary-phase signal >= 30%
+    - Limits: IPL 2023-26 only; no LHB/RHB matchups or pitch-turn terms; bowling-only (batting/finisher valuation is the planned next module)
+    - Metric: 20,000 Chases / Plan
+
     Project: Advanced Physiological Modeling
     - ID: fatigue-modeling
     - Tooling: LightGBM regression model

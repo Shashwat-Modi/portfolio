@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="1000" fill="#2f2b28"/>
+  <g stroke="#ebe6e1" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 125H1600M0 250H1600M0 375H1600M0 500H1600M0 625H1600M0 750H1600M0 875H1600"/>
+    <path d="M200 0V1000M400 0V1000M600 0V1000M800 0V1000M1000 0V1000M1200 0V1000M1400 0V1000"/>
+  </g>
+  <text x="1530" y="560" text-anchor="end" font-family="Lora, Georgia, serif" font-size="520" font-style="italic" fill="#dccfb8" fill-opacity="0.07">Δ</text>
+  <g transform="translate(800 500) scale(0.82) translate(-800 -500)">
+  <!-- dip and recovery -->
+  <path d="M200 330 C300 320 380 330 440 340 C480 350 500 700 540 700 C620 700 700 560 800 500 C860 465 900 440 940 430"
+        fill="none" stroke="#ebe6e1" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="940" cy="430" r="12" fill="#ebe6e1"/>
+  <line x1="940" y1="220" x2="940" y2="740" stroke="#ebe6e1" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 8"/>
+
+  <!-- three competing forecasts -->
+  <path d="M940 430 C1080 400 1220 360 1400 300" fill="none" stroke="#dccfb8" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>
+  <path d="M940 430 C1060 390 1100 450 1180 400 C1260 350 1300 410 1400 360" fill="none" stroke="#dccfb8" stroke-opacity="0.65" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round"/>
+  <path d="M940 430 C1080 430 1240 420 1400 410" fill="none" stroke="#c5c0bc" stroke-opacity="0.5" stroke-width="3" stroke-dasharray="10 10" stroke-linecap="round"/>
+
+  <!-- flight arc motif -->
+  <path d="M260 200 Q480 90 700 200" fill="none" stroke="#dccfb8" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="3 9"/>
+  <circle cx="260" cy="200" r="6" fill="#dccfb8" fill-opacity="0.6"/>
+  <circle cx="700" cy="200" r="6" fill="#dccfb8" fill-opacity="0.6"/>
+
+  <g font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#ebe6e1" fill-opacity="0.6">
+    <text x="200" y="860">RECOVERY</text>
+    <text x="940" y="860">ARIMA · SARIMA · PROPHET</text>
+  </g>
+  </g>
+</svg>

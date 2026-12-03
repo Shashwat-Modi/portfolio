@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="1000" fill="#2f2b28"/>
+  <g stroke="#ebe6e1" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 125H1600M0 250H1600M0 375H1600M0 500H1600M0 625H1600M0 750H1600M0 875H1600"/>
+    <path d="M200 0V1000M400 0V1000M600 0V1000M800 0V1000M1000 0V1000M1200 0V1000M1400 0V1000"/>
+  </g>
+  <text x="1530" y="560" text-anchor="end" font-family="Lora, Georgia, serif" font-size="560" font-style="italic" fill="#dccfb8" fill-opacity="0.07">S</text>
+  <g transform="translate(800 500) scale(0.82) translate(-800 -500)">
+  <!-- forecast cone -->
+  <path d="M920 470 C1060 400 1200 330 1400 250 L1400 610 C1200 570 1060 530 920 470 Z" fill="#dccfb8" fill-opacity="0.14"/>
+  <path d="M920 470 C1060 430 1200 380 1400 330 L1400 530 C1200 500 1060 490 920 470 Z" fill="#dccfb8" fill-opacity="0.18"/>
+
+  <!-- seasonal history -->
+  <path d="M200 600 C240 520 280 520 320 580 C360 640 400 640 440 560 C480 480 520 480 560 540 C600 600 640 600 680 520 C720 440 760 440 800 500 C840 560 880 560 920 470"
+        fill="none" stroke="#ebe6e1" stroke-opacity="0.85" stroke-width="4" stroke-linecap="round"/>
+  <!-- forecast centre line -->
+  <path d="M920 470 C960 390 1000 390 1040 450 C1080 510 1120 510 1160 420 C1200 340 1240 340 1280 400 C1320 460 1360 460 1400 380"
+        fill="none" stroke="#dccfb8" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>
+  <line x1="920" y1="220" x2="920" y2="740" stroke="#ebe6e1" stroke-opacity="0.5" stroke-width="2" stroke-dasharray="6 8"/>
+  <circle cx="920" cy="470" r="12" fill="#ebe6e1"/>
+
+  <!-- seasonal ticks -->
+  <g stroke="#ebe6e1" stroke-opacity="0.35" stroke-width="2">
+    <path d="M200 780v16M320 780v16M440 780v16M560 780v16M680 780v16M800 780v16M920 780v16M1040 780v16M1160 780v16M1280 780v16M1400 780v16"/>
+  </g>
+  <g font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#ebe6e1" fill-opacity="0.6">
+    <text x="200" y="860">HISTORY</text>
+    <text x="920" y="860">FORECAST</text>
+  </g>
+  </g>
+</svg>

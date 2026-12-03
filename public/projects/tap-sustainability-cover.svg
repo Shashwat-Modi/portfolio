@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <path id="drop" d="M0 -70 C26 -34 46 -6 46 22 C46 50 25 70 0 70 C-25 70 -46 50 -46 22 C-46 -6 -26 -34 0 -70 Z"/>
+  </defs>
+  <rect width="1600" height="1000" fill="#2f2b28"/>
+  <g stroke="#ebe6e1" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 125H1600M0 250H1600M0 375H1600M0 500H1600M0 625H1600M0 750H1600M0 875H1600"/>
+    <path d="M200 0V1000M400 0V1000M600 0V1000M800 0V1000M1000 0V1000M1200 0V1000M1400 0V1000"/>
+  </g>
+  <text x="1530" y="560" text-anchor="end" font-family="Lora, Georgia, serif" font-size="400" font-style="italic" fill="#dccfb8" fill-opacity="0.07">33</text>
+
+  <!-- 3 x 3 sample grid; one column of three marked as waste -->
+  <g transform="translate(520 300)">
+    <g fill="#dccfb8" fill-opacity="0.85">
+      <use href="#drop" x="0" y="0"/><use href="#drop" x="180" y="0"/>
+      <use href="#drop" x="0" y="190"/><use href="#drop" x="180" y="190"/>
+      <use href="#drop" x="0" y="380"/><use href="#drop" x="180" y="380"/>
+    </g>
+    <g fill="none" stroke="#ebe6e1" stroke-opacity="0.7" stroke-width="3" stroke-dasharray="6 8">
+      <use href="#drop" x="360" y="0"/><use href="#drop" x="360" y="190"/><use href="#drop" x="360" y="380"/>
+    </g>
+    <rect x="290" y="-110" width="140" height="590" fill="none" stroke="#ebe6e1" stroke-opacity="0.25" stroke-width="2"/>
+  </g>
+
+  <g font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#ebe6e1" fill-opacity="0.6">
+    <text x="470" y="860">SAMPLED USE</text>
+    <text x="830" y="860">WASTE</text>
+  </g>
+</svg>

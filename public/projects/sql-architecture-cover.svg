@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <rect width="1600" height="1000" fill="#2f2b28"/>
+  <g stroke="#ebe6e1" stroke-opacity="0.05" stroke-width="1">
+    <path d="M0 125H1600M0 250H1600M0 375H1600M0 500H1600M0 625H1600M0 750H1600M0 875H1600"/>
+    <path d="M200 0V1000M400 0V1000M600 0V1000M800 0V1000M1000 0V1000M1200 0V1000M1400 0V1000"/>
+  </g>
+  <text x="1530" y="560" text-anchor="end" font-family="Lora, Georgia, serif" font-size="560" font-style="italic" fill="#dccfb8" fill-opacity="0.07">0</text>
+
+  <!-- relationships -->
+  <g fill="none" stroke="#dccfb8" stroke-opacity="0.6" stroke-width="2.5">
+    <path d="M560 330 H700 V470 H800"/>
+    <path d="M560 640 H700 V520 H800"/>
+    <path d="M1080 500 H1180"/>
+    <path d="M790 455 L800 470 L790 485 M790 505 L800 520 L790 535"/>
+  </g>
+
+  <!-- tables -->
+  <g stroke="#ebe6e1" stroke-opacity="0.55" stroke-width="2">
+    <g transform="translate(300 250)">
+      <rect width="260" height="170" fill="#ebe6e1" fill-opacity="0.04"/>
+      <rect width="260" height="40" fill="#dccfb8" fill-opacity="0.85" stroke="none"/>
+      <path d="M0 80H260M0 120H260" stroke-opacity="0.2"/>
+    </g>
+    <g transform="translate(300 560)">
+      <rect width="260" height="170" fill="#ebe6e1" fill-opacity="0.04"/>
+      <rect width="260" height="40" fill="#dccfb8" fill-opacity="0.85" stroke="none"/>
+      <path d="M0 80H260M0 120H260" stroke-opacity="0.2"/>
+    </g>
+    <g transform="translate(800 390)">
+      <rect width="280" height="210" fill="#ebe6e1" fill-opacity="0.06"/>
+      <rect width="280" height="40" fill="#ebe6e1" fill-opacity="0.85" stroke="none"/>
+      <path d="M0 80H280M0 120H280M0 160H280" stroke-opacity="0.2"/>
+    </g>
+    <g transform="translate(1180 420)">
+      <rect width="200" height="150" fill="#ebe6e1" fill-opacity="0.04"/>
+      <rect width="200" height="40" fill="#c5c0bc" fill-opacity="0.6" stroke="none"/>
+      <path d="M0 80H200M0 115H200" stroke-opacity="0.2"/>
+    </g>
+  </g>
+  <g fill="#ebe6e1" fill-opacity="0.85">
+    <circle cx="560" cy="330" r="6"/><circle cx="560" cy="640" r="6"/><circle cx="1080" cy="500" r="6"/>
+  </g>
+
+  <g font-family="Montserrat, Helvetica, Arial, sans-serif" font-size="18" letter-spacing="5" fill="#ebe6e1" fill-opacity="0.6">
+    <text x="300" y="860">RELATIONAL SCHEMA</text>
+  </g>
+</svg>
