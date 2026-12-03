@@ -677,7 +677,7 @@ export default function IplMatchEngine() {
         <h2 className="font-serif text-xl text-charcoal sm:text-2xl">Scope Boundaries &amp; Next Steps</h2>
         <ul className="mt-6 max-w-3xl space-y-3 text-base leading-relaxed">
           {[
-            "Calibrated specifically to Jaipur (Sawai Mansingh Stadium) home scoring conditions defending 200—evaluating another franchise requires re-calibrating the venue multiplier (e.g., Wankhede or Eden Gardens).",
+            "Calibrated to Jaipur (Sawai Mansingh Stadium) home scoring conditions defending 200—evaluating away venues or other franchises requires re-calibrating the venue multiplier.",
             ...notes.scope_boundaries,
           ].map((s) => (
             <li key={s} className="flex gap-3">
