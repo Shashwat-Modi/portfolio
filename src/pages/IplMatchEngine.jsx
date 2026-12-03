@@ -598,6 +598,11 @@ export default function IplMatchEngine() {
           ₹27.05 Cr purse · 6 open slots · 3 overseas · Baseline XI: Archer, Shami, Burger, Jadeja, Bishnoi —{" "}
           {squadFit.baseline.win_pct.toFixed(1)}% chase win rate
         </p>
+        <p className="mt-4">
+          <span className="inline-block border border-charcoal/40 bg-frozen-dew px-3 py-1 font-label text-[11px] uppercase tracking-[0.18em] text-charcoal">
+            Venue: Jaipur (Home · 200-run chase)
+          </span>
+        </p>
         <p className="mt-3 text-xs italic text-dark-night/60">
           Built on Nov 17 retentions &amp; Nov 25 register — refreshable once BCCI publishes the final shortlist.
         </p>
@@ -671,7 +676,10 @@ export default function IplMatchEngine() {
       <div className="mt-24 border-t border-temple-grey pt-10">
         <h2 className="font-serif text-xl text-charcoal sm:text-2xl">Scope Boundaries &amp; Next Steps</h2>
         <ul className="mt-6 max-w-3xl space-y-3 text-base leading-relaxed">
-          {notes.scope_boundaries.map((s) => (
+          {[
+            "Calibrated specifically to Jaipur (Sawai Mansingh Stadium) home scoring conditions defending 200—evaluating another franchise requires re-calibrating the venue multiplier (e.g., Wankhede or Eden Gardens).",
+            ...notes.scope_boundaries,
+          ].map((s) => (
             <li key={s} className="flex gap-3">
               <span className="text-dark-night/50" aria-hidden="true">
                 —

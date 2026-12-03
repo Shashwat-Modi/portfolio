@@ -107,7 +107,7 @@ export const dynamicSummaryContext = {
     - Every 95% band crosses zero: engine ranks candidates, cannot guarantee upgrades
     - Internal benchmark: RR's own Sandeep Sharma in Bishnoi's slot = +0.65 +/- 0.19, nearly matching Avesh Khan at zero auction cost
     - Specific over roles shown only when primary-phase signal >= 30%
-    - Limits: IPL 2023-26 only; no LHB/RHB matchups or pitch-turn terms; bowling-only (batting/finisher valuation is the planned next module)
+    - Limits: calibrated to Jaipur home-venue conditions (re-run the venue multiplier for other franchises); IPL 2023-26 only; no LHB/RHB matchups or pitch-turn terms; bowling-only (batting/finisher valuation is the planned next module)
     - Metric: 20,000 Chases / Plan
 
     Project: Advanced Physiological Modeling
