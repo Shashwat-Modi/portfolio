@@ -72,15 +72,17 @@ body {
    never blocks dragging or clicking the photo canvases it overlaps. */
 
 /* Translucent washi tape. ::before = top-left / top-centre, ::after = top-right.
-   Combine `tape-tl tape-tr` for two corners. */
+   Combine `tape-tl tape-tr` (or `tape-tl tape-br`) for two corners. */
 .tape-tl,
 .tape-tr,
+.tape-br,
 .tape-top {
   position: relative;
 }
 .tape-tl::before,
 .tape-top::before,
-.tape-tr::after {
+.tape-tr::after,
+.tape-br::after {
   content: "";
   position: absolute;
   z-index: 5;
@@ -110,6 +112,12 @@ body {
   top: -0.6rem;
   right: -1.6rem;
   transform: rotate(31deg);
+}
+/* bottom-right: keeps the top-right corner free for frame controls */
+.tape-br::after {
+  bottom: -0.6rem;
+  right: -1.6rem;
+  transform: rotate(-31deg);
 }
 .tape-top::before {
   top: -0.75rem;

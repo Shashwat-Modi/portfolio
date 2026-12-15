@@ -6,7 +6,7 @@ import { useCallback, useRef, useState } from "react";
  * the image, or focus the handle and use the arrow keys. `touch-action: pan-y`
  * keeps vertical page scrolling working on phones.
  */
-export default function BeforeAfterSlider({ before, after, width, height, beforeLabel, afterLabel, onFirstUse }) {
+export default function BeforeAfterSlider({ before, after, width, height, beforeLabel, afterLabel, onFirstUse, action }) {
   const [pos, setPos] = useState(50);
   const boxRef = useRef(null);
   const dragging = useRef(false);
@@ -63,9 +63,11 @@ export default function BeforeAfterSlider({ before, after, width, height, before
       <span className="pointer-events-none absolute left-3 top-3 bg-black/55 px-2 py-1 font-label text-[10px] uppercase tracking-[0.18em] text-white/85 md:text-[11px]">
         {beforeLabel}
       </span>
-      <span className="pointer-events-none absolute right-3 top-3 bg-black/55 px-2 py-1 font-label text-[10px] uppercase tracking-[0.18em] text-white/85 md:text-[11px]">
+      {/* With an action button in the top-right, the label tucks in beneath it. */}
+      <span className={`pointer-events-none absolute right-3 ${action ? "top-11 md:top-12" : "top-3"} bg-black/55 px-2 py-1 font-label text-[10px] uppercase tracking-[0.18em] text-white/85 md:text-[11px]`}>
         {afterLabel}
       </span>
+      {action}
 
       {/* Divider + handle */}
       <div className="pointer-events-none absolute inset-y-0 w-px bg-white/80" style={{ left: `${pos}%` }} />

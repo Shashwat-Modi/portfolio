@@ -1,13 +1,14 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import posthog from "posthog-js";
 import facts from "../../data/scrapbook/geminids-2026.json";
 import { story } from "../../data/scrapbook/geminids-2026.story";
 import InfoTip from "../../components/InfoTip";
 import BeforeAfterSlider from "../../components/scrapbook/BeforeAfterSlider";
-import SkyAnnotations from "../../components/scrapbook/SkyAnnotations";
-import ImageToggle from "../../components/scrapbook/ImageToggle";
+import SkyAnnotations, { SkyStage, SkyStopPills } from "../../components/scrapbook/SkyAnnotations";
+import ImageToggle, { LinesSwitch, ToggleStage } from "../../components/scrapbook/ImageToggle";
 import { KeepGreek, MarginNote } from "../../components/scrapbook/Scribbles";
+import LightboxModal, { ExpandButton } from "../../components/scrapbook/LightboxModal";
 
 const labelClass = "font-label text-xs font-light uppercase tracking-[0.2em] text-charcoal";
 const linkClass =
@@ -43,7 +44,22 @@ function SectionHeading({ num, children }) {
 
 export default function Geminids2026() {
   const [meteor, setMeteor] = useState("32");
+  // Shared between each inline section and its full-screen copy, so state
+  // carries over in both directions.
+  const [linesOn, setLinesOn] = useState(true);
+  const [skyActive, setSkyActive] = useState(null);
+  const [expanded, setExpanded] = useState(null); // "slider" | "sky" | "map" | null
+  const closeExpanded = useCallback(() => setExpanded(null), []);
   const pair = PAIRS[meteor];
+
+  const expand = (section) => {
+    setExpanded(section);
+    posthog.capture("scrapbook_lightbox_opened", { entry: "geminids-2026", section });
+  };
+  const toggleLines = (on) => {
+    setLinesOn(on);
+    posthog.capture("scrapbook_lines_toggled", { entry: "geminids-2026", on });
+  };
 
   // Warm the cache for the other pair so switching is instant.
   useEffect(() => {
@@ -108,7 +124,7 @@ export default function Geminids2026() {
         </div>
 
         {/* Mat is taped down; the canvas itself stays at 0° for precise dragging. */}
-        <div className="tape-tl tape-tr paper-shadow bg-charcoal p-2 md:p-3">
+        <div className="tape-tl tape-br paper-shadow bg-charcoal p-2 md:p-3">
           <BeforeAfterSlider
             before={pair.before}
             after={pair.after}
@@ -117,6 +133,7 @@ export default function Geminids2026() {
             beforeLabel={story.slider.beforeLabel}
             afterLabel={story.slider.afterLabel}
             onFirstUse={() => posthog.capture("scrapbook_slider_used", { entry: "geminids-2026" })}
+            action={<ExpandButton label="Expand photo full screen" onClick={() => expand("slider")} />}
           />
         </div>
 
@@ -189,6 +206,9 @@ export default function Geminids2026() {
             height={GRID_H}
             stops={ladderStops}
             frameClassName="tape-top paper-shadow"
+            active={skyActive}
+            onActiveChange={setSkyActive}
+            action={<ExpandButton label="Expand sky photo full screen" onClick={() => expand("sky")} />}
           />
         </div>
       </section>
@@ -225,8 +245,10 @@ export default function Geminids2026() {
             height={GRID_H}
             onLabel={story.map.toggleOn}
             offLabel={story.map.toggleOff}
-            frameClassName="tape-tr paper-shadow"
-            onToggle={(on) => posthog.capture("scrapbook_lines_toggled", { entry: "geminids-2026", on })}
+            frameClassName="tape-tl paper-shadow"
+            on={linesOn}
+            onChange={toggleLines}
+            action={<ExpandButton label="Expand constellation map full screen" onClick={() => expand("map")} />}
           />
         </div>
 
@@ -234,6 +256,77 @@ export default function Geminids2026() {
           <p className="font-serif text-lg italic leading-relaxed text-dark-night md:text-xl">{story.closing.join(" ")}</p>
         </div>
       </section>
+
+      {/* Full-screen copies keep every control live */}
+      <LightboxModal
+        open={expanded === "slider"}
+        onClose={closeExpanded}
+        title="Before & after"
+        width={GRID_W}
+        height={GRID_H}
+        controls={
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Choose a meteor">
+            {story.plotTwist.cards.map((c) => (
+              <button
+                key={c.id}
+                type="button"
+                aria-pressed={meteor === c.id}
+                onClick={() => selectMeteor(c.id, "fullscreen")}
+                className={`border px-3 py-1 font-label text-[10px] uppercase tracking-[0.16em] transition-colors sm:text-[11px] ${
+                  meteor === c.id ? "border-white bg-white text-black" : "border-white/35 text-white/80 hover:border-white/80"
+                }`}
+              >
+                {c.label} (<span className="font-oldstyle-nums">{c.time}</span>)
+              </button>
+            ))}
+          </div>
+        }
+      >
+        <BeforeAfterSlider
+          before={pair.before}
+          after={pair.after}
+          width={GRID_W}
+          height={GRID_H}
+          beforeLabel={story.slider.beforeLabel}
+          afterLabel={story.slider.afterLabel}
+        />
+      </LightboxModal>
+
+      <LightboxModal
+        open={expanded === "sky"}
+        onClose={closeExpanded}
+        title={story.timeTravel.heading}
+        width={GRID_W}
+        height={GRID_H}
+        footer={<SkyStopPills stops={ladderStops} active={skyActive} onActiveChange={setSkyActive} />}
+      >
+        <SkyStage image={media.deep_sky_clean} width={GRID_W} height={GRID_H} stops={ladderStops} active={skyActive} />
+      </LightboxModal>
+
+      <LightboxModal
+        open={expanded === "map"}
+        onClose={closeExpanded}
+        title={story.map.heading}
+        width={GRID_W}
+        height={GRID_H}
+        controls={
+          <LinesSwitch
+            tone="dark"
+            on={linesOn}
+            onClick={() => toggleLines(!linesOn)}
+            label={linesOn ? story.map.toggleOn : story.map.toggleOff}
+          />
+        }
+      >
+        <ToggleStage
+          base={media.deep_sky_clean}
+          overlay={media.constellations_overlay}
+          width={GRID_W}
+          height={GRID_H}
+          on={linesOn}
+          pinchZoom
+        />
+      </LightboxModal>
     </article>
   );
 }
