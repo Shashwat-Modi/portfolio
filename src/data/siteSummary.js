@@ -160,7 +160,18 @@ export const dynamicSummaryContext = {
     <!-- MANUALLY PASTE COMPRESSED NOTEBOOK BULLET POINTS HERE -->
   `,
   scrapbookSummary: `
-    <!-- MANUALLY PASTE COMPRESSED SCRAPBOOK BULLET POINTS HERE -->
+    Scrapbook (/scrapbook): personal entries beyond data work (night sky, crafts, visual experiments, field notes); nav categories Night Sky, Music & Mashups, Formula 1, Martial Arts, Basketball, Coffee, Travel, Food, Bughouse Chess (only Night Sky published so far)
+
+    Entry 01: Two Meteors, Ten Minutes Apart (/scrapbook/geminids-2026)
+    - Session: 14 Dec 2026, Mumbai rooftop (Bortle 8-9), Geminid peak night; OnePlus 13 phone, 1x main camera, fixed tripod, 151 RAW DNG frames x 5 s, ISO 400, 01:01-01:19 IST
+    - Processing: 137 frames stacked (airplane frames excluded) = 11.4 min exposure across 17.5 min; 10.6x background noise reduction (theoretical max 11.7x), +2.6 mag depth; skyglow/gradient subtraction, asinh stretch; Python (rawpy/LibRaw, numpy, OpenCV, astropy, sep)
+    - Authenticity: zero generative AI, zero added stars; each meteor isolated from its own 5 s frame and placed at its star-aligned position on the stack; no image combines both meteors
+    - Astrometry: custom plate solve, 447 stars matched to Yale Bright Star Catalogue (VizieR V/50), 0.8 arcmin RMS
+    - Meteor 32 (01:05:23 IST): not a Geminid; 35 deg off Geminid radiant, 1.0 deg from sigma-Hydrid radiant; below Orion; green-to-orange colour shift; most likely a sigma-Hydrid (Bayesian lean ~4:1 to 25:1 over chance-aligned sporadic; ~58.8 km/s vs Geminid 35 km/s)
+    - Meteor 120 (01:15:30 IST): confirmed Geminid, 0.4 deg from radiant, just below M44 Beehive Cluster
+    - Odds (order-of-magnitude estimates from IMO rates): pre-peak Geminid ~1 in 3 to 1 in 6; bright sigma-Hydrid in the 17.5-min burst ~1 in 700 (band 1 in 350-2,000; Mumbai skyglow cuts minor showers ~140x); both ~1 in 2,500 (band 1 in 900-10,000); 28% shutter dead time, both meteors still caught
+    - Light-travel ladder in frame: meteors 0.3 ms, Sirius 8.6 ly, Betelgeuse ~550 ly, M44 ~610 ly, M42 Orion Nebula ~1,350 ly, Alnilam ~1,300-2,000 ly
+    - Page features: before/after slider (single raw frame vs stack), clickable distance ladder, constellation lines toggle
   `,
   librarySummary: `
     <!-- MANUALLY PASTE COMPRESSED LIBRARY BULLET POINTS HERE -->

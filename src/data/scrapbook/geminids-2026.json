@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-14T13:13:16+00:00",
+  "session": {
+    "date_local": "2026-12-14",
+    "timezone": "IST (UTC+05:30)",
+    "location": {
+      "place": "Mumbai, India (user-reported)",
+      "bortle_class": "8-9 (user-reported)",
+      "approx_lat_lon_used_for_alt_az": [
+        19.076,
+        72.878
+      ]
+    },
+    "event": "Geminid meteor shower (peak night)",
+    "camera": {
+      "make": "OnePlus",
+      "model": "OnePlus 13",
+      "lens": "1x main camera",
+      "focal_length_mm": 6.06,
+      "focal_length_35mm_equiv_mm": 23
+    },
+    "exposure": {
+      "per_frame_s": 5.0,
+      "iso_values_in_exif": [
+        400
+      ],
+      "white_balance_set_k": 3800,
+      "raw_format": "DNG, 4096x3072, 10-bit"
+    },
+    "sequence": {
+      "total_raw_frames": 151,
+      "burst_frames": 150,
+      "first_frame_local": "2026-12-14T01:01:25.351",
+      "burst_start_local": "2026-12-14T01:01:49.773",
+      "last_frame_local": "2026-12-14T01:18:57.443",
+      "burst_span_s": 1027.7,
+      "cadence_s": {
+        "median": 6.904,
+        "min": 6.806,
+        "max": 6.924
+      },
+      "note": "frame 0 is a separate shot 24 s before the 150-frame burst"
+    },
+    "mount": "fixed tripod (no tracking)"
+  },
+  "frame_selection": {
+    "airplane_frames_excluded_from_deep_stack": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95
+    ],
+    "late_identified_airplane_frames": {
+      "frames": [
+        85,
+        86
+      ],
+      "note": "faint nav lights of the same airplane; present in the 137-frame stack but rejected by sigma clipping (verified visually); patched in the star trails"
+    },
+    "deep_stack_frames": 137,
+    "alignment_reference_frame": {
+      "index": 75,
+      "file": "IMG20261214010149_BURST074.dng",
+      "capture_time_local": "2026-12-14T01:10:20.028"
+    }
+  },
+  "astrometry": {
+    "catalogue": "Yale Bright Star Catalogue, 5th revised ed. (Hoffleit & Warren 1991; VizieR V/50)",
+    "solver": "custom blind gnomonic match + cubic polynomial distortion model",
+    "matched_stars": 447,
+    "rms_residual_px": 0.77,
+    "rms_residual_arcmin": 0.8,
+    "field_centre_j2000_deg": {
+      "ra": 106.38,
+      "dec": -3.3
+    },
+    "field_of_view_deg": [
+      72.4,
+      57.8
+    ],
+    "pixel_scale_arcsec_full_res": 64.0,
+    "geminid_radiant_in_frame": true,
+    "frame_alignment_rms_px": {
+      "median": 0.5,
+      "max": 0.73,
+      "frames": 151
+    }
+  },
+  "stack_quality": {
+    "background_noise_reduction_x": 10.6,
+    "theoretical_max_x_sqrt_n": 11.7,
+    "depth_gain_mag": 2.6,
+    "method_note": "robust (MAD) background noise of the aligned reference frame vs the stack, same crop"
+  },
+  "meteors": {
+    "radiant_reference": "IMO working-list radiant at maximum, RA 112 deg, Dec +33 deg (J2000)",
+    "32": {
+      "frame_index": 32,
+      "source_file": "IMG20261214010149_BURST031.dng",
+      "capture_time_local": "2026-12-14T01:05:23.617+05:30",
+      "exposure_window_s": 5.0,
+      "trail_length_deg": 7.7,
+      "start_radec_j2000_deg": [
+        86.2,
+        -13.2
+      ],
+      "end_radec_j2000_deg": [
+        78.5,
+        -15.2
+      ],
+      "geminid_radiant_offset_deg": 35.0,
+      "other_radiant_offsets_deg": {
+        "sigma-Hydrids": 1.0,
+        "Monocerotids": 14.7,
+        "Antihelion source": 34.0,
+        "December Leonis Minorids": 21.9
+      },
+      "geminid_radiant_altitude_deg_at_time": 65.0,
+      "classification": "Not a Geminid; path aligns with the sigma-Hydrid radiant (minor shower) - sigma-Hydrid or chance-aligned sporadic",
+      "raw_peak_dn": 200,
+      "raw_white_level_dn": 1023,
+      "raw_clipped_fraction": 0.0,
+      "light_curve_peak_deg_from_start": 6.0,
+      "light_curve_peak_fraction_of_length": 0.78,
+      "chromaticity_by_segment": [
+        {
+          "segment": "first third",
+          "r": 0.354,
+          "g": 0.407,
+          "b": 0.239
+        },
+        {
+          "segment": "middle third",
+          "r": 0.424,
+          "g": 0.35,
+          "b": 0.226
+        },
+        {
+          "segment": "last third",
+          "r": 0.427,
+          "g": 0.335,
+          "b": 0.239
+        }
+      ],
+      "colour_shift_summary": "green-dominant over roughly the first 2 deg, then red/yellow-dominant to the end; colours relative to the average field star",
+      "flight_direction_basis": "end nearer the candidate radiants taken as the start; consistent with the late light-curve peak"
+    },
+    "120": {
+      "frame_index": 120,
+      "source_file": "IMG20261214010149_BURST119.dng",
+      "capture_time_local": "2026-12-14T01:15:30.691+05:30",
+      "exposure_window_s": 5.0,
+      "trail_length_deg": 4.5,
+      "start_radec_j2000_deg": [
+        130.3,
+        11.1
+      ],
+      "end_radec_j2000_deg": [
+        132.8,
+        7.4
+      ],
+      "geminid_radiant_offset_deg": 0.4,
+      "other_radiant_offsets_deg": {
+        "sigma-Hydrids": 5.9,
+        "Monocerotids": 22.6,
+        "Antihelion source": 22.0,
+        "December Leonis Minorids": 28.1
+      },
+      "geminid_radiant_altitude_deg_at_time": 67.0,
+      "classification": "Geminid (path passes 0.4 deg from the IMO Geminid radiant, moving away from it)"
+    },
+    "composite_note": "The two meteors occurred 10 min 7 s apart (01:05:23 and 01:15:30 IST); they never appeared together in one exposure."
+  },
+  "objects_in_frame": [
+    {
+      "name": "Sirius",
+      "type": "star",
+      "light_travel_years": 8.6,
+      "note": "brightest star in the night sky",
+      "x_px": 1346.5,
+      "y_px": 871.5,
+      "x_norm": 0.6732,
+      "y_norm": 0.5892,
+      "position_source": "measured centroid in deep_sky_clean.webp",
+      "catalogue_projected_px": [
+        1345.5,
+        870.8
+      ],
+      "catalogue_vs_measured_px": 1.18
+    },
+    {
+      "name": "Procyon",
+      "type": "star",
+      "light_travel_years": 11.5,
+      "x_px": 702.3,
+      "y_px": 759.8,
+      "x_norm": 0.3511,
+      "y_norm": 0.5137,
+      "position_source": "measured centroid in deep_sky_clean.webp",
+      "catalogue_projected_px": [
+        702.3,
+        759.7
+      ],
+      "catalogue_vs_measured_px": 0.14
+    },
+    {
+      "name": "Pollux",
+      "type": "star",
+      "light_travel_years": 34,
+      "x_px": 166.2,
+      "y_px": 355.2,
+      "x_norm": 0.0831,
+      "y_norm": 0.2402,
+      "position_source": "measured centroid in deep_sky_clean.webp",
+      "catalogue_projected_px": [
+        166.1,
+        354.9
+      ],
+      "catalogue_vs_measured_px": 0.38
+    },
+    {
+      "name": "Castor",
+      "type": "star system",
+      "light_travel_years": 51,
+      "note": "beside the Geminid radiant",
+      "x_px": 111.7,
+      "y_px": 215.3,
+      "x_norm": 0.0559,
+      "y_norm": 0.1456,
+      "position_source": "measured centroid in deep_sky_clean.webp",
+      "catalogue_projected_px": [
+        109.3,
+        213.2
+      ],
+      "catalogue_vs_measured_px": 3.12
+    },
+    {
+      "name": "Betelgeuse",
+      "type": "star",
+      "light_travel_years": 550,
+      "uncertainty": "approx. +/-100 ly",
+      "x_px": 1094.1,
+      "y_px": 211.6,
+      "x_norm": 0.5471,
+      "y_norm": 0.1431,
+      "position_source": "measured centroid in deep_sky_clean.webp",
+      "catalogue_projected_px": [
+        1094.1,
+        211.5
+      ],
+      "catalogue_vs_measured_px": 0.15
+    },
+    {
+      "name": "Rigel",
+      "type": "star",
+      "light_travel_years": 860,
+      "uncertainty": "approx.",
+      "x_px": 1611.4,
+      "y_px": 272.4,
+      "x_norm": 0.8057,
+      "y_norm": 0.1842,
+      "position_source": "measured centroid in deep_sky_clean.webp",
+      "catalogue_projected_px": [
+        1610.9,
+        272.3
+      ],
+      "catalogue_vs_measured_px": 0.49
+    },
+    {
+      "name": "Alnilam",
+      "type": "star",
+      "light_travel_years": 2000,
+      "uncertainty": "poorly constrained; published estimates ~1,300-2,000 ly",
+      "note": "middle star of Orion's Belt",
+      "x_px": 1353.2,
+      "y_px": 263.7,
+      "x_norm": 0.6766,
+      "y_norm": 0.1783,
+      "position_source": "measured centroid in deep_sky_clean.webp",
+      "catalogue_projected_px": [
+        1353.4,
+        263.5
+      ],
+      "catalogue_vs_measured_px": 0.26
+    },
+    {
+      "name": "M42 Orion Nebula",
+      "type": "emission nebula",
+      "light_travel_years": 1350,
+      "uncertainty": "1,270-1,350 ly depending on parallax study",
+      "x_px": 1441.9,
+      "y_px": 334.7,
+      "x_norm": 0.721,
+      "y_norm": 0.2263,
+      "position_source": "catalogue J2000 projected through plate solution"
+    },
+    {
+      "name": "M44 Beehive Cluster (Praesepe)",
+      "type": "open cluster",
+      "light_travel_years": 610,
+      "note": "open cluster above Meteor 120",
+      "x_px": 84.2,
+      "y_px": 795.3,
+      "x_norm": 0.0421,
+      "y_norm": 0.5378,
+      "position_source": "catalogue J2000 projected through plate solution"
+    },
+    {
+      "name": "M41",
+      "type": "open cluster",
+      "light_travel_years": 2300,
+      "uncertainty": "approx.",
+      "note": "open cluster ~4 deg south of Sirius",
+      "x_px": 1423.7,
+      "y_px": 946.3,
+      "x_norm": 0.7118,
+      "y_norm": 0.6398,
+      "position_source": "catalogue J2000 projected through plate solution"
+    },
+    {
+      "name": "Meteors",
+      "type": "atmospheric",
+      "light_travel_seconds": 0.0003,
+      "note": "meteors glow ~80-100 km up; light reaches the camera in ~0.3 ms"
+    }
+  ],
+  "objects_in_frame_coordinate_note": "x_px/y_px are on the shared 2000x1479 grid, origin at the top-left corner of the image, pixel i spanning [i, i+1); x_norm = x_px / 2000, y_norm = y_px / 1479. Stars use their measured centroid in deep_sky_clean.webp; extended objects (M42, M44, M41) use J2000 catalogue coordinates projected through the plate solution (see position_source).",
+  "authenticity": {
+    "generative_ai_used": false,
+    "generative_fill_or_inpainting": false,
+    "summary": "Every star and meteor pixel comes from the photographer's own RAW frames; processing is deterministic, measured and reproducible from the scripts.",
+    "pipeline": [
+      "RAW decoded with LibRaw/rawpy to linear 16-bit (gamma 1, camera white balance, no auto-brightening)",
+      "synthetic flat field: radial-spline vignetting x gentle gradient model fitted to the star-masked temporal median sky (0.3-0.4% residual), applied in linear float",
+      "per-frame sky-dome subtraction and residual gradient removal (low-order, star-rejecting fit)",
+      "star alignment of every frame to the reference frame (cubic polynomial warp, ~0.5 px RMS)",
+      "sigma-clipped mean stack of 137 frames (3-sigma about the per-pixel median); airplane frames excluded",
+      "colour calibration so the average field star is neutral",
+      "tone mapping (asinh stretch) applied only at final export"
+    ],
+    "meteor_handling": "Each meteor was isolated from its own frame as (frame - median of the 4 neighbouring aligned frames) inside a mask along the measured trail, then added in linear light to the stack at its star-aligned position. Chroma was smoothed along the 1-2 px trail to suppress demosaic colour artefacts; luminance is untouched.",
+    "composite_disclosure": "Each single-meteor image shows one meteor from its own 5 s exposure added onto the 17-minute, 137-frame deep stack. No exported image combines both meteors.",
+    "other_disclosures": [
+      "deep_sky_clean: the same deep stack and stretch with no meteor added",
+      "constellation overlay: graphic lines and labels drawn on deep_sky_clean from catalogue positions via the plate solution; no meteors or meteor labels",
+      "before images: the meteor's own raw frame with only camera WB and one global black/white point + display gamma (no flat, no gradient removal, no denoising, no local adjustments), geometrically warped onto the stack grid with that frame's star-alignment transform"
+    ],
+    "software": {
+      "python": "3.13.14",
+      "rawpy": "0.28.0",
+      "libraw": "0.22.2",
+      "numpy": "2.5.4",
+      "opencv": "5.1.0",
+      "astropy": "8.0.3",
+      "sep": "1.4.1"
+    }
+  },
+  "media": [
+    {
+      "id": "before_frame32_raw",
+      "file": "/scrapbook/geminids-2026/before_frame32_raw.webp",
+      "width": 2000,
+      "height": 1479,
+      "bytes": 514916,
+      "webp_quality": 86,
+      "alt": "Single unprocessed 5-second phone RAW frame from 01:05:23 IST: a bright, uneven blue-grey light-polluted sky with heavy corner vignetting, a few bright stars of Orion and Sirius, and a thin meteor streak at upper right.",
+      "description": "Raw frame 32 (camera WB + global display gamma only), warped onto the stack's exact pixel grid; pairs with meteor32_only.",
+      "shared_pixel_grid": "deep_stack_reference",
+      "pairs_with": "meteor32_only"
+    },
+    {
+      "id": "before_frame120_raw",
+      "file": "/scrapbook/geminids-2026/before_frame120_raw.webp",
+      "width": 2000,
+      "height": 1479,
+      "bytes": 515548,
+      "webp_quality": 86,
+      "alt": "Single unprocessed 5-second phone RAW frame from 01:15:30 IST: a bright, uneven blue-grey light-polluted sky with heavy corner vignetting, only a few bright stars, and a short thin meteor streak at lower left.",
+      "description": "Raw frame 120 (camera WB + global display gamma only), warped onto the stack's exact pixel grid; pairs with meteor120_only.",
+      "shared_pixel_grid": "deep_stack_reference",
+      "pairs_with": "meteor120_only"
+    },
+    {
+      "id": "meteor32_only",
+      "file": "/scrapbook/geminids-2026/meteor32_only.webp",
+      "width": 2000,
+      "height": 1479,
+      "bytes": 372078,
+      "webp_quality": 86,
+      "alt": "Deep 137-frame stack of the winter sky over Mumbai with Orion, Sirius and Procyon on a dark, even background and a single green-yellow meteor streak below Orion's belt, sword and the Orion Nebula.",
+      "description": "Meteor 32 (sigma-Hydrid or sporadic) on the deep stack.",
+      "shared_pixel_grid": "deep_stack_reference"
+    },
+    {
+      "id": "meteor120_only",
+      "file": "/scrapbook/geminids-2026/meteor120_only.webp",
+      "width": 2000,
+      "height": 1479,
+      "bytes": 371740,
+      "webp_quality": 86,
+      "alt": "Deep 137-frame stack of the winter sky over Mumbai with Orion, Sirius and Procyon on a dark, even background and a single short, bright white Geminid meteor streak at lower left, below the Beehive Cluster.",
+      "description": "Meteor 120 (Geminid) on the deep stack.",
+      "shared_pixel_grid": "deep_stack_reference"
+    },
+    {
+      "id": "deep_sky_clean",
+      "file": "/scrapbook/geminids-2026/deep_sky_clean.webp",
+      "width": 2000,
+      "height": 1479,
+      "bytes": 371234,
+      "webp_quality": 86,
+      "alt": "Deep 137-frame stack of the winter sky over Mumbai with no meteors: Orion with the Orion Nebula, Sirius, Procyon, the Beehive Cluster and thousands of faint stars on a dark, even background.",
+      "description": "Meteor-free deep stack; identical stretch and pixel grid to the single-meteor images.",
+      "shared_pixel_grid": "deep_stack_reference"
+    },
+    {
+      "id": "constellations_overlay",
+      "file": "/scrapbook/geminids-2026/constellations_overlay.webp",
+      "width": 2000,
+      "height": 1479,
+      "bytes": 393914,
+      "webp_quality": 86,
+      "alt": "The meteor-free deep-sky image with thin, faint constellation stick figures and small labels for Orion, Canis Major, Canis Minor, Monoceros, Lepus, Gemini, Puppis, Hydra and Eridanus, plus labels for Sirius, Procyon, Betelgeuse, Rigel and M42.",
+      "description": "Constellation map on deep_sky_clean; same pixel grid, for on/off toggling.",
+      "shared_pixel_grid": "deep_stack_reference"
+    },
+    {
+      "id": "meteor32_crop_4x5",
+      "file": "/scrapbook/geminids-2026/meteor32_crop_4x5.webp",
+      "width": 1275,
+      "height": 1594,
+      "bytes": 355388,
+      "webp_quality": 86,
+      "alt": "Portrait crop: a green-yellow meteor streak crossing the sky between Orion's belt and the Orion Nebula at top left and brilliant Sirius at bottom left.",
+      "description": "Phone-friendly 4:5 crop, meteor 32.",
+      "shared_pixel_grid": null
+    },
+    {
+      "id": "meteor120_crop_4x5",
+      "file": "/scrapbook/geminids-2026/meteor120_crop_4x5.webp",
+      "width": 900,
+      "height": 1125,
+      "bytes": 195540,
+      "webp_quality": 86,
+      "alt": "Portrait crop: a thin white Geminid meteor streak among faint stars, with the Beehive star cluster near the top edge.",
+      "description": "Phone-friendly 4:5 crop, meteor 120.",
+      "shared_pixel_grid": null
+    }
+  ],
+  "alignment_verification": {
+    "method": "measured on the exported WebP files: stars detected with SEP and matched within 2 px; streak position from perpendicular centroids (before: 15 px median high-pass of the raw frame; after: meteor-only minus deep_sky_clean) and along-track profile cross-correlation",
+    "before_frame32_raw_vs_meteor32_only": {
+      "matched_stars": 72,
+      "star_offset_median_px": [
+        -0.022,
+        -0.049
+      ],
+      "star_offset_median_abs_px": 0.326,
+      "streak_perpendicular_offset_median_px": -0.053,
+      "streak_along_track_offset_px": -0.01,
+      "streak_snr_in_raw_frame": 12.3,
+      "streak_snr_in_stack": 54.4,
+      "uncovered_pixels_full_res": 0,
+      "webp_edge_pixels_pure_black": 0,
+      "webp_edge_pixels_below_8": 0,
+      "webp_edge_min_value": 45,
+      "webp_edge_median_value": 126.33333333333333
+    },
+    "before_frame120_raw_vs_meteor120_only": {
+      "matched_stars": 67,
+      "star_offset_median_px": [
+        0.017,
+        -0.07
+      ],
+      "star_offset_median_abs_px": 0.31,
+      "streak_perpendicular_offset_median_px": 0.024,
+      "streak_along_track_offset_px": -0.014,
+      "streak_snr_in_raw_frame": 18.7,
+      "streak_snr_in_stack": 42.2,
+      "uncovered_pixels_full_res": 0,
+      "webp_edge_pixels_pure_black": 0,
+      "webp_edge_pixels_below_8": 0,
+      "webp_edge_min_value": 39,
+      "webp_edge_median_value": 119.66666666666667
+    }
+  },
+  "media_grid_note": "Media with shared_pixel_grid='deep_stack_reference' are 2000x1479 px and pixel-aligned to each other (reference frame 75 geometry, crop x 104-3976, y 103-2967 of the 4096x3072 sensor, then scaled)."
+}

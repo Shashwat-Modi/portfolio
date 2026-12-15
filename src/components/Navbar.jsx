@@ -172,9 +172,15 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          {navData.dropdowns.map((dd) => (
-            <DesktopDropdown key={dd.label} label={dd.label} items={dd.items} />
-          ))}
+          {navData.dropdowns.map((dd) =>
+            dd.items ? (
+              <DesktopDropdown key={dd.label} label={dd.label} items={dd.items} />
+            ) : (
+              <NavLink key={dd.label} to={dd.to} className={linkClass}>
+                {dd.label}
+              </NavLink>
+            ),
+          )}
           {navData.trailingLinks.map((link) => (
             <NavLink key={link.to} to={link.to} className={linkClass}>
               {link.label}
@@ -228,9 +234,20 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          {navData.dropdowns.map((dd) => (
-            <MobileAccordion key={dd.label} label={dd.label} items={dd.items} onNavigate={() => setMobileOpen(false)} />
-          ))}
+          {navData.dropdowns.map((dd) =>
+            dd.items ? (
+              <MobileAccordion key={dd.label} label={dd.label} items={dd.items} onNavigate={() => setMobileOpen(false)} />
+            ) : (
+              <Link
+                key={dd.label}
+                to={dd.to}
+                onClick={() => setMobileOpen(false)}
+                className="border-b border-temple-grey/60 py-4 text-base font-semibold tracking-wide text-dark-night"
+              >
+                {dd.label}
+              </Link>
+            ),
+          )}
           {navData.trailingLinks.map((link) => (
             <Link
               key={link.to}

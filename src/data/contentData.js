@@ -29,28 +29,9 @@ export const navData = {
         { label: "Data Science in Strategy", to: "/compiling" },
       ],
     },
-    {
-      label: "My Scrapbook",
-      items: [
-        { label: "Music & Mashups", to: "/compiling" },
-        { label: "Formula 1", to: "/compiling" },
-        { label: "Martial Arts", to: "/compiling" },
-        { label: "Basketball", to: "/compiling" },
-        { label: "Coffee", to: "/compiling" },
-        { label: "Travel", to: "/compiling" },
-        { label: "Food", to: "/compiling" },
-        { label: "Bughouse Chess", to: "/compiling" },
-      ].sort((a, b) => a.label.localeCompare(b.label)),
-    },
-    {
-      label: "My Library",
-      items: [
-        { label: "Currently Reading", to: "/library" },
-        { label: "Data & Statistics", to: "/library" },
-        { label: "Strategy & Business", to: "/library" },
-        { label: "Fiction Shelf", to: "/library" },
-      ],
-    },
+    // Entries with `to` and no `items` render as plain links in the same slot.
+    { label: "My Scrapbook", to: "/scrapbook" },
+    { label: "My Library", to: "/compiling" },
   ],
   resume: { label: "Resume", href: siteMeta.resumeHref },
 };

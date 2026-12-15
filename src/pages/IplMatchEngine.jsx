@@ -1,7 +1,8 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import posthog from "posthog-js";
 import squadFit from "../data/squad_fit.json";
+import InfoTip from "../components/InfoTip";
 
 const REPO_URL = "https://github.com/Shashwat-Modi/ipl-bowler-gravity-sim";
 const ROLE_SIGNAL_THRESHOLD = 30; // squad_fit.py ROLE_RELIABLE_PCT
@@ -61,95 +62,6 @@ const rolePill = (c) =>
 const auditByName = Object.fromEntries(
   [...squadFit.auction_audit, ...squadFit.rr_unit_audit].map((r) => [r.player, r]),
 );
-
-/**
- * Info tooltip: hover on desktop, tap-to-toggle on touch, dismissed by tapping
- * outside, Escape, scroll or resize. Fixed-positioned and clamped to the
- * viewport so it never clips on narrow screens.
- */
-function InfoTip({ label, children }) {
-  const [pos, setPos] = useState(null);
-  const btnRef = useRef(null);
-  const tipRef = useRef(null);
-  const pointerType = useRef("mouse");
-  const open = pos !== null;
-
-  const show = useCallback(() => {
-    const r = btnRef.current.getBoundingClientRect();
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-    const width = Math.min(288, vw - 24);
-    const left = Math.min(Math.max(r.left + r.width / 2 - width / 2, 12), vw - width - 12);
-    const below = r.bottom < vh * 0.6;
-    setPos(below ? { top: r.bottom + 8, left, width } : { bottom: vh - r.top + 8, left, width });
-  }, []);
-  const hide = useCallback(() => setPos(null), []);
-
-  useEffect(() => {
-    if (!open) return undefined;
-    const onDown = (e) => {
-      if (!btnRef.current?.contains(e.target) && !tipRef.current?.contains(e.target)) hide();
-    };
-    const onKey = (e) => e.key === "Escape" && hide();
-    // Ignore small scroll jitter (touch momentum, smooth-scroll settling).
-    const openedAt = window.scrollY;
-    const onScroll = () => Math.abs(window.scrollY - openedAt) > 48 && hide();
-    document.addEventListener("pointerdown", onDown);
-    document.addEventListener("keydown", onKey);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", hide);
-    return () => {
-      document.removeEventListener("pointerdown", onDown);
-      document.removeEventListener("keydown", onKey);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", hide);
-    };
-  }, [open, hide]);
-
-  return (
-    <span
-      className="inline-block align-middle"
-      onPointerLeave={(e) => e.pointerType === "mouse" && hide()}
-    >
-      <button
-        ref={btnRef}
-        type="button"
-        aria-label={label}
-        aria-expanded={open}
-        onPointerDown={(e) => {
-          pointerType.current = e.pointerType;
-        }}
-        onKeyDown={() => {
-          pointerType.current = "keyboard";
-        }}
-        onPointerEnter={(e) => e.pointerType === "mouse" && show()}
-        onClick={(e) => {
-          e.stopPropagation();
-          // A mouse has already opened it on hover; touch and keyboard toggle.
-          if (pointerType.current === "mouse" && open) return;
-          if (open) hide();
-          else show();
-        }}
-        onBlur={(e) => {
-          if (!tipRef.current?.contains(e.relatedTarget)) hide();
-        }}
-        className="ml-1 inline-flex h-5 w-5 items-center justify-center rounded-full border border-dark-night/40 font-label text-[10px] normal-case leading-none tracking-normal text-dark-night/70 hover:border-dark-night hover:text-dark-night"
-      >
-        i
-      </button>
-      {open && (
-        <span
-          ref={tipRef}
-          role="tooltip"
-          style={{ position: "fixed", ...pos }}
-          className="z-[60] block whitespace-normal border border-temple-grey bg-snowfall p-4 text-left font-sans text-sm font-normal not-italic normal-case leading-relaxed tracking-normal text-dark-night shadow-xl shadow-dark-night/15"
-        >
-          {children}
-        </span>
-      )}
-    </span>
-  );
-}
 
 function DugoutTranslation({ children }) {
   return (
