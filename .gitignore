@@ -30,3 +30,6 @@ dist-ssr
 
 # Claude Code local settings (machine-specific permissions)
 .claude/
+
+# Resume LaTeX source and builds (contains private contact details; never commit)
+resume/

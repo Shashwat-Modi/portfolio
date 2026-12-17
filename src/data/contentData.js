@@ -6,7 +6,7 @@ export const siteMeta = {
   role: "Data Scientist",
   resumeHref: "/shashwat_modi_resume.pdf",
   linkedinHref: "https://www.linkedin.com/in/shashwatmodi/",
-  email: "modishashwat13@gmail.com",
+  email: "modishashwat11@gmail.com",
 };
 
 export const navData = {
@@ -219,7 +219,7 @@ export const journeyData = [
   },
   {
     date: "Dec 2024",
-    title: "Kyokoshinkai Karate-do",
+    title: "Kyokushinkai Karate-do",
     byline: "3rd Degree Black Belt (San-Dan)",
     tier: "tertiary",
     logoFile: "karate.png",

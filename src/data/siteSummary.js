@@ -55,7 +55,7 @@ export const dynamicSummaryContext = {
     - Scope: Deployed Six Sigma DMEDI framework; engineered Python-based SARIMA models for market trend forecasting
     - Core Outcome: Built a Python script to automate a manual tracking task previously managed via MS Excel, eliminating the administrative workflow bottleneck
 
-    Kyokoshinkai Karate-do (Dec 2024)
+    Kyokushinkai Karate-do (Dec 2024)
     - Certification: 3rd Degree Black Belt (San-Dan)
     - Timeline: 10 years of structured training
 
