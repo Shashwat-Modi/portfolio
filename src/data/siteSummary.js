@@ -5,10 +5,10 @@
  * "Act as an expert data compression engine. I will provide you with a raw markdown file, project details, or blog post from my portfolio website. Compress the content into high-density, loss-less bullet points optimized for another LLM's system context window. You MUST preserve all precise names, technical tools, frameworks used, metrics, dates, and core outcomes. Completely strip out adjectives, marketing fluff, passive formatting, and filler text."
  */
 
-import { BOOKS, STATUS_LABEL } from "./library/books";
-import { MOVIES } from "./library/movies";
-import { PLAYS } from "./library/plays";
-import { NOTEBOOK } from "./notebook";
+import { BOOKS, STATUS_LABEL } from "./library/books.js";
+import { MOVIES } from "./library/movies.js";
+import { PLAYS } from "./library/plays.js";
+import { NOTEBOOK } from "./notebook.js";
 
 // Library and Notebook context is generated from the same data files the pages use,
 // so the AI persona stays in sync whenever a book, screen, play or essay is added.

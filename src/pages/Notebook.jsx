@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import Compiling from "./Compiling";
+import NotFound from "./NotFound";
 import { NOTEBOOK, STATUS_LABEL, getNotebookEntry } from "../data/notebook";
 
 const mono = "font-mono";
@@ -63,13 +64,12 @@ export default function Notebook() {
 
 /**
  * /notebook/:slug. A compiling entry shows the site's "Still Compiling…" page with
- * the entry's title and a way back. Unknown slugs render nothing inside the layout,
- * the same as any other unmatched route on the site (there is no 404 page).
+ * the entry's title and a way back. Unknown slugs get the site's 404 page.
  */
 export function NotebookEntry() {
   const { slug } = useParams();
   const entry = getNotebookEntry(slug);
-  if (!entry) return null;
+  if (!entry) return <NotFound />;
   // "published" entries will render their essay here once one exists.
   return <Compiling title={entry.title} backTo="/notebook" backLabel="Back to Notebook" />;
 }

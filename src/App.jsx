@@ -6,6 +6,7 @@ import Projects from "./pages/Projects";
 import Journey from "./pages/Journey";
 import Compiling from "./pages/Compiling";
 import Notebook, { NotebookEntry } from "./pages/Notebook";
+import NotFound from "./pages/NotFound";
 import Contact from "./pages/Contact";
 import Canvas from "./pages/Canvas";
 
@@ -106,6 +107,7 @@ function App() {
         />
         <Route path="/contact" element={<Contact />} />
         <Route path="/canvas" element={<Canvas />} />
+        <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
   );

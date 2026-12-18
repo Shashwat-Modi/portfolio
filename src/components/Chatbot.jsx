@@ -4,7 +4,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import posthog from "posthog-js";
 import { askGemini } from "../lib/gemini";
 import { supabase } from "../supabaseClient";
-import { dynamicSummaryContext } from "../data/siteSummary";
 
 const GREETING = {
   role: "assistant",
@@ -39,7 +38,7 @@ export default function Chatbot() {
     posthog.capture("chatbot_message_sent", { message_length: text.length });
 
     try {
-      const reply = await askGemini(text, messages, dynamicSummaryContext);
+      const reply = await askGemini(text, messages);
       setMessages((prev) => [...prev, { role: "assistant", text: reply }]);
 
       // Pipeline A: PostHog Custom Event Logger
