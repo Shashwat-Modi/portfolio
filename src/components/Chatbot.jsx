@@ -8,7 +8,7 @@ import { dynamicSummaryContext } from "../data/siteSummary";
 
 const GREETING = {
   role: "assistant",
-  text: "Hi, I'm Shashwat's AI persona. Ask me about his journey, experiences, or projects.",
+  text: "Hi, I'm Shashwat's AI persona. Ask me about his journey, projects, or what's on his bookshelf.",
 };
 
 export default function Chatbot() {

@@ -1,20 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import posthog from "posthog-js";
 import { navData, siteMeta } from "../data/contentData";
-
-function ChevronIcon({ open }) {
-  return (
-    <svg
-      viewBox="0 0 12 8"
-      className={`h-2.5 w-2.5 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
-      fill="none"
-      aria-hidden="true"
-    >
-      <path d="M1 1.5L6 6.5L11 1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 function LinkedInIcon() {
   return (
@@ -53,82 +40,6 @@ function UtilityStrip() {
       >
         <MailIcon />
       </a>
-    </div>
-  );
-}
-
-function DesktopDropdown({ label, items }) {
-  const [open, setOpen] = useState(false);
-  const closeTimer = useRef(null);
-
-  const handleEnter = () => {
-    clearTimeout(closeTimer.current);
-    setOpen(true);
-  };
-  const handleLeave = () => {
-    closeTimer.current = setTimeout(() => setOpen(false), 120);
-  };
-
-  return (
-    <div className="relative" onMouseEnter={handleEnter} onMouseLeave={handleLeave}>
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="flex items-center gap-1.5 text-base font-semibold tracking-wide text-dark-night transition-opacity duration-200 hover:opacity-80"
-      >
-        {label}
-        <ChevronIcon open={open} />
-      </button>
-      <div
-        className={`absolute right-0 top-full pt-3 transition-all duration-200 ${
-          open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-1 opacity-0"
-        }`}
-      >
-        <div className="min-w-56 border border-temple-grey bg-snowfall py-2 shadow-xl shadow-dark-night/10">
-          {items.map((item) => (
-            <Link
-              key={item.label}
-              to={item.to}
-              className="block px-5 py-2.5 font-serif text-base font-medium tracking-normal text-dark-night/70 transition-colors duration-150 hover:bg-frozen-dew/40 hover:text-dark-night"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function MobileAccordion({ label, items, onNavigate }) {
-  const [open, setOpen] = useState(false);
-
-  return (
-    <div className="border-b border-temple-grey/60">
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        aria-expanded={open}
-        className="flex w-full items-center justify-between py-4 text-left text-base font-semibold tracking-wide text-dark-night"
-      >
-        {label}
-        <ChevronIcon open={open} />
-      </button>
-      <div className={`grid overflow-hidden transition-all duration-200 ${open ? "grid-rows-[1fr] pb-3" : "grid-rows-[0fr]"}`}>
-        <div className="min-h-0">
-          {items.map((item) => (
-            <Link
-              key={item.label}
-              to={item.to}
-              onClick={onNavigate}
-              className="block py-2 pl-4 font-serif text-base font-medium tracking-normal text-dark-night/70 transition-colors duration-150 hover:text-dark-night"
-            >
-              {item.label}
-            </Link>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }
@@ -172,15 +83,11 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
-          {navData.dropdowns.map((dd) =>
-            dd.items ? (
-              <DesktopDropdown key={dd.label} label={dd.label} items={dd.items} />
-            ) : (
-              <NavLink key={dd.label} to={dd.to} className={linkClass}>
-                {dd.label}
-              </NavLink>
-            ),
-          )}
+          {navData.sections.map((link) => (
+            <NavLink key={link.to} to={link.to} className={linkClass}>
+              {link.label}
+            </NavLink>
+          ))}
           {navData.trailingLinks.map((link) => (
             <NavLink key={link.to} to={link.to} className={linkClass}>
               {link.label}
@@ -234,20 +141,16 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          {navData.dropdowns.map((dd) =>
-            dd.items ? (
-              <MobileAccordion key={dd.label} label={dd.label} items={dd.items} onNavigate={() => setMobileOpen(false)} />
-            ) : (
-              <Link
-                key={dd.label}
-                to={dd.to}
-                onClick={() => setMobileOpen(false)}
-                className="border-b border-temple-grey/60 py-4 text-base font-semibold tracking-wide text-dark-night"
-              >
-                {dd.label}
-              </Link>
-            ),
-          )}
+          {navData.sections.map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              onClick={() => setMobileOpen(false)}
+              className="border-b border-temple-grey/60 py-4 text-base font-semibold tracking-wide text-dark-night"
+            >
+              {link.label}
+            </Link>
+          ))}
           {navData.trailingLinks.map((link) => (
             <Link
               key={link.to}

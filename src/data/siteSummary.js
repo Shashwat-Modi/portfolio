@@ -5,6 +5,57 @@
  * "Act as an expert data compression engine. I will provide you with a raw markdown file, project details, or blog post from my portfolio website. Compress the content into high-density, loss-less bullet points optimized for another LLM's system context window. You MUST preserve all precise names, technical tools, frameworks used, metrics, dates, and core outcomes. Completely strip out adjectives, marketing fluff, passive formatting, and filler text."
  */
 
+import { BOOKS, STATUS_LABEL } from "./library/books";
+import { MOVIES } from "./library/movies";
+import { PLAYS } from "./library/plays";
+import { NOTEBOOK } from "./notebook";
+
+// Library and Notebook context is generated from the same data files the pages use,
+// so the AI persona stays in sync whenever a book, screen, play or essay is added.
+const bookLine = (b) =>
+  `- ${b.title} — ${b.author} [${STATUS_LABEL[b.status]}${b.series ? `; ${b.series}` : ""}${b.originalYear ? `; ${b.originalYear}` : ""}] (/library/books/${b.slug})${b.shortNote ? ` — note: ${b.shortNote}` : ""}`;
+const screenLine = (m) => `- ${m.title} (${m.type === "show" ? "series" : "film"}, ${m.year}) — ${m.directorLabel.toLowerCase()} ${m.directorOrCreator}; cast ${m.cast.join(", ")}`;
+
+// Compressed takeaways from Shashwat's own reviews (full text lives on each play's page).
+const PLAY_TAKEAWAYS = {
+  "broken-images": [
+    "One-woman psychological play; Shabana Azmi as Manjula Sharma, a Hindi short-story writer and English professor whose bestselling English novel is questioned by her own pre-recorded TV image (her late sister Maalini, or her conscience)",
+    "Praise: Azmi's stage presence; gripping once the picture fills in; ending cuts off at exactly the right moment. Critique: second half of the introduction a little slow",
+    "His reading: Pramod (the husband) as the true victim, without approving of his choices; core question is what we value in a relationship — an attentive listener or a loyal provider; the 'broken image' is elegant because filling the cracks loses the pieces",
+  ],
+  "patra-patri": [
+    "Marathi play adapted from Dilip Prabhavalkar's own book, staged as abhivachan (dramatized reading) plus performance; Tatyasaheb (Prabhavalkar) and Madhavrao (Kenkre), two ageing friends, correspond by handwritten letters, starting from a flight to Paris",
+    "Praise: lighting splits the stage into two geographies; actors never look at each other, reacting instantaneously mid-letter; gentle everyday humour, sedate pace — 'stand and stare' (W. H. Davies)",
+    "His reflection: letters carried human effort that today's scattered text bubbles lack; suggests adopting Tatyasaheb's quirk, e.g. signing an email 'Yours sleepily' or 'Yours hungrily'",
+  ],
+};
+const playBlock = (p) =>
+  [
+    `- ${p.title} (/library/plays/${p.slug})${p.writer ? ` — written by ${p.writer}` : ""}${p.director ? `; directed by ${p.director}` : ""}${p.cast?.length ? `; cast ${p.cast.join(", ")}` : ""}`,
+    ...(PLAY_TAKEAWAYS[p.slug] ?? []).map((t) => `  - ${t}`),
+  ].join("\n");
+
+const count = (st) => BOOKS.filter((b) => b.status === st).length;
+
+const LIBRARY_SUMMARY = `
+Library (/library): Shashwat's personal shelf — "A curated corner, learning as I go." Books on a drawn bookshelf, plays seen at the theatre, and movies & shows he has enjoyed. Searchable A–Z index of everything at /library/index.
+Books: ${BOOKS.length} total — ${count("read")} read, ${count("reading")} currently reading, ${count("to-read")} on the shelf (to read). No ratings or written book reviews yet; do not invent opinions about any book.
+Currently reading: ${BOOKS.filter((b) => b.status === "reading").map((b) => b.title).join("; ")}
+Read:
+${BOOKS.filter((b) => b.status === "read").map(bookLine).join("\n")}
+On the shelf (not yet read):
+${BOOKS.filter((b) => b.status === "to-read").map(bookLine).join("\n")}
+Plays (/library/plays), with his reviews:
+${PLAYS.map(playBlock).join("\n")}
+Movies & shows (/library/movies) — "Screens I've enjoyed, in no particular order." No reviews or rankings:
+${MOVIES.map(screenLine).join("\n")}
+`;
+
+const NOTEBOOK_SUMMARY = `
+Notebook (/notebook): essays, write-ups and working notes across statistics and data science. Entries (each page currently shows "Still Compiling…"; nothing published yet, so do not describe their contents):
+${NOTEBOOK.map((e) => `- ${e.index} ${e.title} [${e.status}] (/notebook/${e.slug})`).join("\n")}
+`;
+
 export const dynamicSummaryContext = {
 
   homeSummary: `
@@ -156,9 +207,7 @@ export const dynamicSummaryContext = {
     - Metric: 0 Excel spreadsheets remaining
   `,
 
-  notebookSummary: `
-    <!-- MANUALLY PASTE COMPRESSED NOTEBOOK BULLET POINTS HERE -->
-  `,
+  notebookSummary: NOTEBOOK_SUMMARY,
   scrapbookSummary: `
     Scrapbook (/scrapbook): personal entries beyond data work (night sky, crafts, visual experiments, field notes); nav categories Night Sky, Music & Mashups, Formula 1, Martial Arts, Basketball, Coffee, Travel, Food, Bughouse Chess (only Night Sky published so far)
 
@@ -173,7 +222,5 @@ export const dynamicSummaryContext = {
     - Light-travel ladder in frame: meteors 0.3 ms, Sirius 8.6 ly, Betelgeuse ~550 ly, M44 ~610 ly, M42 Orion Nebula ~1,350 ly, Alnilam ~1,300-2,000 ly
     - Page features: before/after slider (single raw frame vs stack), clickable distance ladder, constellation lines toggle
   `,
-  librarySummary: `
-    <!-- MANUALLY PASTE COMPRESSED LIBRARY BULLET POINTS HERE -->
-  `,
+  librarySummary: LIBRARY_SUMMARY,
 };

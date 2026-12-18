@@ -615,3 +615,28 @@ body {
     transition: none;
   }
 }
+
+/* ── Notebook: a faint dot-grid page and a ledger whose arrow nudges on hover ── */
+.notebook-grid {
+  background-image: radial-gradient(circle, rgb(89 84 80 / 0.16) 1px, transparent 1.3px);
+  background-size: 22px 22px;
+  background-position: 11px 11px;
+}
+.notebook-arrow {
+  display: inline-block;
+  transition: transform 200ms ease, color 200ms ease;
+}
+.notebook-row:focus-visible .notebook-arrow {
+  transform: translateX(4px);
+  color: var(--color-charcoal);
+}
+@media (hover: hover) {
+  .notebook-row:hover .notebook-arrow {
+    transform: translateX(4px);
+    color: var(--color-charcoal);
+  }
+  .notebook-row:hover { background-color: rgb(246 239 225 / 0.45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .notebook-arrow { transition: none; }
+}

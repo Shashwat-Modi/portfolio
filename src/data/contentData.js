@@ -16,20 +16,12 @@ export const navData = {
     { label: "Projects", to: "/projects" },
     { label: "Contact", to: "/contact" },
   ],
-  // Rendered after the dropdowns, immediately before the Resume CTA — the
+  // Rendered after the sections, immediately before the Resume CTA — the
   // last tab-style link in the header.
   trailingLinks: [{ label: "Your Canvas", to: "/canvas" }],
-  dropdowns: [
-    {
-      label: "My Notebook",
-      items: [
-        { label: "Data Ethics", to: "/compiling" },
-        { label: "People Analytics", to: "/compiling" },
-        { label: "Data Science in Sports", to: "/compiling" },
-        { label: "Data Science in Strategy", to: "/compiling" },
-      ],
-    },
-    // Entries with `to` and no `items` render as plain links in the same slot.
+  // Rendered between the main links and the trailing links.
+  sections: [
+    { label: "My Notebook", to: "/notebook" },
     { label: "My Scrapbook", to: "/scrapbook" },
     { label: "My Library", to: "/library" },
   ],

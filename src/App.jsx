@@ -5,6 +5,7 @@ import Home from "./pages/Home";
 import Projects from "./pages/Projects";
 import Journey from "./pages/Journey";
 import Compiling from "./pages/Compiling";
+import Notebook, { NotebookEntry } from "./pages/Notebook";
 import Contact from "./pages/Contact";
 import Canvas from "./pages/Canvas";
 
@@ -53,6 +54,8 @@ function App() {
         />
         <Route path="/journey" element={<Journey />} />
         <Route path="/compiling" element={<Compiling />} />
+        <Route path="/notebook" element={<Notebook />} />
+        <Route path="/notebook/:slug" element={<NotebookEntry />} />
         <Route
           path="/library"
           element={
