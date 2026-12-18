@@ -184,3 +184,434 @@ body {
   opacity: 0.85;
   mix-blend-mode: multiply;
 }
+
+/* ───────────── Library: warm home shelf ─────────────
+   Warm, lived-in: muted cloth spines, soft warm shadows, an oak ledge.
+   Spine geometry (--w, --h, --tilt) comes from spineMetrics() in books.js. */
+:root {
+  --shelf-wood-hi: #b39a7a;
+  --shelf-wood: #94795b;
+  --shelf-wood-lo: #6f5a43;
+  --shelf-shadow: rgb(84 62 40 / 0.32);
+  --library-paper: #f8f2e6;
+}
+
+/* cloth weave: two faint crossing hatches, multiplied into the spine colour */
+.cloth-grain {
+  background-image:
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.05) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px);
+}
+
+/* Single-row carousel shelf */
+.shelf-scroller {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding: 34px 18px 0; /* headroom for the lift + ribbons */
+}
+.shelf-scroller::-webkit-scrollbar {
+  display: none;
+}
+.shelf-ledge {
+  position: relative;
+  height: 15px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to bottom,
+    var(--shelf-wood-hi) 0,
+    var(--shelf-wood) 3px,
+    var(--shelf-wood) 55%,
+    var(--shelf-wood-lo) 100%
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 245 228 / 0.35),
+    0 10px 14px -8px var(--shelf-shadow);
+}
+/* faint grain along the plank */
+.shelf-ledge::after {
+  content: "";
+  position: absolute;
+  inset: 3px 0 0;
+  border-radius: inherit;
+  background: repeating-linear-gradient(90deg, transparent 0 37px, rgb(60 42 26 / 0.08) 37px 38px, transparent 38px 91px);
+  pointer-events: none;
+}
+
+/* Wrapping shelf (below the fold): every slot is --row tall and rows are --gap
+   apart, so one repeating background draws a plank under each wrapped row. */
+.shelf-wrap {
+  --row: 280px;
+  --gap: 2.75rem;
+  --plank: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 2px;
+  row-gap: var(--gap);
+  margin: 0;
+  padding: 0 18px var(--plank);
+  list-style: none;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0 var(--row),
+    var(--shelf-wood-hi) var(--row),
+    var(--shelf-wood) calc(var(--row) + 3px),
+    var(--shelf-wood-lo) calc(var(--row) + var(--plank)),
+    var(--shelf-shadow) calc(var(--row) + var(--plank)),
+    transparent calc(var(--row) + var(--plank) + 0.9rem),
+    transparent calc(var(--row) + var(--gap))
+  );
+  background-size: 100% calc(var(--row) + var(--gap));
+  background-repeat: repeat-y;
+}
+.shelf-wrap > .spine-slot {
+  height: var(--row);
+}
+
+.spine-slot {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-end;
+  list-style: none;
+  transition: translate 260ms ease;
+}
+/* neighbours step aside a touch when a book slides out */
+.spine-slot:has(+ .spine-slot:is(:hover, :focus-within)) {
+  translate: -3px 0;
+}
+.spine-slot:is(:hover, :focus-within) + .spine-slot {
+  translate: 3px 0;
+}
+
+.spine {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--w);
+  height: var(--h);
+  padding-block: 12px 10px;
+  border-radius: 3px 3px 2px 2px;
+  background-color: var(--bg);
+  color: var(--fg);
+  text-decoration: none;
+  rotate: var(--tilt, 0deg);
+  -webkit-tap-highlight-color: transparent;
+  /* rounded cloth spine: shade at both edges, a soft sheen just left of centre */
+  background-image:
+    linear-gradient(90deg, rgb(30 20 10 / 0.22), rgb(255 248 235 / 0.1) 20%, transparent 45%, rgb(30 20 10 / 0.06) 78%, rgb(30 20 10 / 0.26)),
+    repeating-linear-gradient(0deg, rgb(255 255 255 / 0.045) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.045) 0 1px, transparent 1px 3px);
+  box-shadow:
+    inset 0 0 0 1px rgb(40 28 16 / 0.12),
+    0 2px 4px -1px rgb(84 62 40 / 0.22);
+  transition:
+    translate 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    scale 260ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 260ms ease;
+}
+.spine.lean-right { transform-origin: bottom right; }
+.spine.lean-left { transform-origin: bottom left; }
+.spine:hover,
+.spine:focus-visible {
+  translate: 0 -24px;
+  scale: 1.035;
+  box-shadow:
+    inset 0 0 0 1px rgb(40 28 16 / 0.12),
+    0 18px 22px -12px rgb(84 62 40 / 0.5);
+  z-index: 2;
+}
+.spine:focus-visible {
+  outline: 2px solid var(--color-charcoal);
+  outline-offset: 3px;
+}
+.spine:active {
+  filter: brightness(0.95);
+}
+
+.spine-title,
+.spine-author {
+  writing-mode: vertical-rl;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  line-height: 1.05;
+}
+/* Title runs down from the top; the author sits at the foot, on the same axis —
+   as on a real spine — so it never reads as a second, thinner book beside it. */
+.spine-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: 7px;
+  margin-block: 5px;
+  align-items: center;
+  justify-content: space-between;
+}
+.spine-title {
+  min-height: 0;
+  max-height: 100%;
+  font-size: clamp(9px, calc(var(--w) * 0.42), 14.5px);
+}
+.spine-author {
+  flex-shrink: 0;
+  max-height: 36%;
+  font-size: clamp(7px, calc(var(--w) * 0.17), 9px);
+  opacity: 0.78;
+  font-family: var(--font-label);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.spine-font-serif .spine-title { font-family: var(--font-serif); font-weight: 600; }
+.spine-font-italic .spine-title {
+  font-family: "Cormorant Garamond", var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(10px, calc(var(--w) * 0.46), 16px);
+}
+.spine-font-condensed .spine-title {
+  font-family: "Barlow Condensed", var(--font-label);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Binding presets */
+.binding-gilt::before,
+.binding-gilt::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  height: 4px;
+  border-block: 1px solid color-mix(in srgb, var(--fg) 45%, #c9aa76);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.binding-gilt::before { top: 7px; }
+.binding-gilt::after { bottom: 6px; }
+/* single debossed hairlines pressed into the cloth near head and foot */
+.binding-deboss::before,
+.binding-deboss::after {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 0;
+  border-top: 1px solid rgb(20 12 4 / 0.28);
+  border-bottom: 1px solid rgb(255 248 235 / 0.14);
+  pointer-events: none;
+}
+.binding-deboss::before { top: 9px; }
+.binding-deboss::after { bottom: 8px; }
+/* optional tiny accent hairline (accentColor) under the head rule */
+.spine-accent {
+  position: absolute;
+  top: 16px;
+  left: 30%;
+  right: 30%;
+  height: 1.5px;
+  border-radius: 1px;
+  background: var(--accent);
+  pointer-events: none;
+}
+.binding-ridged {
+  background-image:
+    linear-gradient(to bottom, transparent 7%, rgb(30 20 10 / 0.16) 7%, rgb(255 248 235 / 0.12) 8.2%, transparent 9.4%, transparent 90.6%, rgb(30 20 10 / 0.16) 90.6%, rgb(255 248 235 / 0.12) 91.8%, transparent 93%),
+    linear-gradient(90deg, rgb(30 20 10 / 0.3), rgb(255 248 235 / 0.16) 26%, transparent 50%, rgb(30 20 10 / 0.1) 76%, rgb(30 20 10 / 0.34));
+  border-radius: 6px 6px 3px 3px;
+}
+
+/* fabric bookmark ribbon on books in progress */
+.spine-ribbon {
+  position: absolute;
+  top: -15px;
+  right: 24%;
+  width: 6px;
+  height: 17px;
+  background: linear-gradient(90deg, #7d2f29, #9c4136 55%, #7d2f29);
+  clip-path: polygon(0 0, 50% 22%, 100% 0, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+/* Floating preview card (IMDb-style); pointer-events none so it never steals hover */
+.shelf-card {
+  position: absolute;
+  z-index: 30;
+  width: 320px;
+  pointer-events: none;
+  border-radius: 10px;
+  background: #fbf6ec;
+  box-shadow:
+    0 1px 2px rgb(84 62 40 / 0.12),
+    0 18px 36px -14px rgb(84 62 40 / 0.45);
+  border: 1px solid rgb(184 168 140 / 0.45);
+  opacity: 0;
+  translate: 0 8px;
+  transition:
+    opacity 180ms ease,
+    translate 220ms ease;
+}
+.shelf-card[data-open="true"] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Heirloom fallback jacket */
+.book-jacket-frame {
+  border: 1px solid color-mix(in srgb, var(--fg) 45%, transparent);
+  outline: 1px solid color-mix(in srgb, var(--fg) 22%, transparent);
+  outline-offset: 3px;
+}
+
+/* ───────────── Library: vignettes (plays) ───────────── */
+.playbill {
+  position: relative;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, transparent 49.6%, rgb(60 42 26 / 0.14) 49.8%, rgb(255 255 255 / 0.5) 50.2%, transparent 50.6%),
+    linear-gradient(90deg, rgb(60 42 26 / 0.05), transparent 30%, transparent 70%, rgb(60 42 26 / 0.05)),
+    #f6efe1;
+  box-shadow:
+    0 1px 2px rgb(84 62 40 / 0.12),
+    0 12px 20px -12px rgb(84 62 40 / 0.4);
+}
+.empty-slot {
+  border: 1.5px dashed rgb(89 84 80 / 0.35);
+}
+/* a single (unfolded) card when a photo is pasted in: no centre crease */
+.playbill-flat {
+  background:
+    linear-gradient(90deg, rgb(60 42 26 / 0.05), transparent 30%, transparent 70%, rgb(60 42 26 / 0.05)),
+    #f6efe1;
+}
+
+/* ───────────── Library: catalog card (linen cardstock) ───────────── */
+.typewriter {
+  font-family: "Courier Prime", "Courier New", Courier, ui-monospace, monospace;
+}
+.catalog-card {
+  position: relative;
+  border-radius: 8px;
+  background-color: var(--library-paper);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(120 96 64 / 0.03) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgb(120 96 64 / 0.03) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse at 15% 0%, rgb(220 207 184 / 0.4), transparent 60%);
+  border: 1px solid rgb(184 168 140 / 0.4);
+  box-shadow:
+    0 1px 2px rgb(84 62 40 / 0.1),
+    0 20px 34px -22px rgb(84 62 40 / 0.45);
+}
+/* the rod hole every drawer card has at its foot */
+.catalog-card::after {
+  content: "";
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  width: 1.05rem;
+  height: 1.05rem;
+  translate: -50% 0;
+  border-radius: 9999px;
+  background: var(--color-snowfall);
+  box-shadow: inset 0 1px 2px rgb(84 62 40 / 0.3);
+  pointer-events: none;
+}
+.catalog-card-rule {
+  border-bottom: 1.5px solid rgb(184 92 80 / 0.4);
+}
+.catalog-stamp {
+  display: inline-block;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  padding: 0.3rem 0.7rem;
+  font-family: var(--font-label);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  rotate: -4deg;
+  opacity: 0.75;
+  mix-blend-mode: multiply;
+}
+.score-slip {
+  border-radius: 4px;
+  background: #fdf9f0;
+  border: 1px solid rgb(184 168 140 / 0.45);
+  box-shadow: 0 8px 14px -10px rgb(84 62 40 / 0.4);
+  rotate: 1.2deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spine,
+  .spine-slot,
+  .shelf-card {
+    transition: none;
+  }
+  .shelf-scroller {
+    scroll-behavior: auto;
+  }
+}
+
+/* ───────────── Library: movies & shows ───────────── */
+/* fine film grain over the drawn posters */
+.movie-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.16;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.movie-overlay {
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+/* hover only where a real pointer exists, so touch never gets a stuck overlay */
+@media (hover: hover) {
+  .movie-tile:hover .movie-overlay {
+    opacity: 1;
+  }
+}
+.movie-tile:focus-visible .movie-overlay,
+.movie-tile[data-open="true"] .movie-overlay {
+  opacity: 1;
+}
+/* fade the drawn poster's own lettering while the overlay is up */
+.movie-grain > * {
+  transition: opacity 220ms ease;
+}
+@media (hover: hover) {
+  .movie-tile:hover .movie-grain > * {
+    opacity: 0;
+  }
+}
+.movie-tile:focus-visible .movie-grain > *,
+.movie-tile[data-open="true"] .movie-grain > * {
+  opacity: 0;
+}
+
+/* the staggered mini-cluster on /library */
+.poster-cluster > * {
+  transition:
+    translate 300ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    rotate 300ms ease;
+}
+.poster-cluster:hover > :nth-child(odd) {
+  translate: 0 -4px;
+}
+.poster-cluster:hover > :nth-child(even) {
+  translate: 0 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .movie-overlay,
+  .poster-cluster > * {
+    transition: none;
+  }
+}

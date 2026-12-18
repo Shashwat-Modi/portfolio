@@ -31,7 +31,7 @@ export const navData = {
     },
     // Entries with `to` and no `items` render as plain links in the same slot.
     { label: "My Scrapbook", to: "/scrapbook" },
-    { label: "My Library", to: "/compiling" },
+    { label: "My Library", to: "/library" },
   ],
   resume: { label: "Resume", href: siteMeta.resumeHref },
 };
@@ -311,16 +311,6 @@ export const journeyData = [
 export const compilingPageData = {
   heading: "Still Compiling…",
   message: "Pulling source data into the workspace. Check back soon.",
-};
-
-export const libraryPageData = {
-  heading: "Currently editing…",
-  message: "Under editorial review. This shelf is being annotated before it goes to print.",
-  metrics: [
-    { label: "Volumes catalogued", value: "12" },
-    { label: "Pages annotated", value: "1,840" },
-    { label: "Marginalia", value: "236 notes" },
-  ],
 };
 
 export const contactPageData = {
